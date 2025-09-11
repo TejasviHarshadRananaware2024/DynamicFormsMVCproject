@@ -1,0 +1,342 @@
+﻿@using FrontEndMVC.Models
+@{
+    var formFields = ViewBag.FormFields as List<FormFieldsConfig>;
+
+    // Take form name from the first field (if available)
+
+    var formTitle = formFields?.FirstOrDefault()?.Name ?? "Dynamic Form";
+ 
+}
+<div id="formMessage" style="margin-top:10px; font-weight:bold;"></div>
+<div class="container">
+ 
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-header text-white">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-form"></i> @formTitle
+                    </h5>
+                </div>
+                <div class="card-body" style="background-color:#e6f9ea ;font-family: Arial, sans-serif;font-size: 16px;font-weight: bold; ">
+                 @*    @{
+                        var formFields = ViewBag.FormFields as List<FormFieldsConfig>;
+                    }s
+                  *@  
+                  @if (formFields != null && formFields.Count > 0)
+                    {
+
+                        <form id="dynamicForm" method="post" action="@Url.Action("SubmitForm", "Home")">
+                            <div class="row">
+                                @foreach (var field in formFields.OrderBy(f => f.OrderIndex))
+                                {
+                                    @if (field.IsActive)
+                                    {
+                                        <div class="col-md-4 mb-3 outcome-div @field.CssClass"
+                                                 data-fieldname="@field.FieldName"
+                                                 id="bind_@field.FieldName">
+
+                                            <label for="@field.FieldName" class="form-label">
+                                                @field.LabelName
+                                                @if (field.IsRequired)
+                                                {
+                                                    <span class="text-danger">*</span>
+                                                }
+                                            </label>
+
+                                            @switch (field.FieldType.ToLower())
+                                            {
+                                                case "dropdown":
+                                                    {
+                                                        var allDropdownOptions = ViewBag.DropdownOptions as List<DropdownOption>;
+                                                        var fieldDropdownOptions = new List<DropdownOption>();
+
+                                                        // Find dropdown options that match this field by FieldName
+                                                        if (allDropdownOptions != null)
+                                                        {
+                                                            fieldDropdownOptions = allDropdownOptions
+                                                                .Where(option => option.FieldName?.ToLower() == field.FieldName?.ToLower())
+                                                                .ToList();
+                                                        }
+
+                                                        <select class="form-select"
+                                                                id="@field.FieldName"
+                                                                name="@field.FieldName"
+                                                        @(field.IsRequired ? "required" : "")>
+
+                                                            <option value="">--Select--</option>
+                                                            @if (fieldDropdownOptions.Any())
+                                                            {
+                                                                @foreach (var option in fieldDropdownOptions)
+                                                                {
+                                                                    <option value="@option.OptionId">@option.Value</option>
+                                                                }
+                                                            }
+                                                            else
+                                                            {
+                                                                <!-- Fallback options based on exact FieldName match -->
+                                                                
+                                                                    <option value="option1">Option 1</option>
+                                                                    <option value="option2">Option 2</option>
+                                                                    <option value="option3">Option 3</option>
+                                                                
+                                                            }
+                                                        </select>
+                                                    }
+                                                    break;
+
+                                                case "textarea":
+                                                    <textarea class="form-control"
+                                                              id="@field.FieldName"
+                                                              name="@field.FieldName"
+                                                              placeholder="@(field.Placeholder ?? $"Enter {field.LabelName}")"
+                                                    @(field.IsRequired ? "required" : "")
+                                                    @(field.MaxLength.HasValue ? $"maxlength={field.MaxLength}" : "")
+                                                              rows="3"></textarea>
+                                                    break;
+
+                                               
+                                                case "checkbox":
+                                                    <div class="form-check">
+                                                        <input type="checkbox"
+                                                               class="form-check-input"
+                                                               id="@field.FieldName"
+                                                               name="@field.FieldName"
+                                                               value="true" />
+                                                        <label class="form-check-label" for="@field.FieldName">
+                                                          @*   @field.LabelName *@
+                                                        </label>
+                                                    </div>
+                                                    break;
+
+                                                case "radio":
+                                                    <div class="form-check">
+                                                        <input type="radio"
+                                                               class="form-check-input"
+                                                               id="@field.FieldName"
+                                                               name="@field.FieldName"
+                                                               value="option1" />
+                                                        <label class="form-check-label" for="@field.FieldName">
+                                                            Option 1
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input type="radio"
+                                                               class="form-check-input"
+                                                               id="@field.FieldName"
+                                                               name="@field.FieldName"
+                                                               value="option2" />
+                                                        <label class="form-check-label" for="@field.FieldName">
+                                                            Option 2
+                                                        </label>
+                                                    </div>
+                                                    break;
+
+                                                default:
+                                                    <input type="text"
+                                                           class="form-control"
+                                                           id="@field.FieldName"
+                                                           name="@field.FieldName"
+                                                           placeholder="@(field.Placeholder ?? $"Enter {field.LabelName}")"
+                                                    @(field.IsRequired ? "required" : "")
+                                                    @(field.MaxLength.HasValue ? $"maxlength={field.MaxLength}" : "")
+                                                           value="" />
+                                                    break;
+                                            }
+
+                                            @if (field.MaxLength.HasValue)
+                                            {
+                                                <div class="form-text">
+                                                    Maximum length: @field.MaxLength characters
+                                                </div>
+                                            }
+                                        </div>
+                                    }
+                                }
+                            </div>
+                            
+                            <!-- Form Buttons -->
+                            <div class="row mt-4">
+                                <div class="col-12 text-end">
+                                    <button type="submit" class="btn btn-primary me-3" id="submitBtn" style="background-color:darkgreen;color: white;font-family: Arial, sans-serif;
+                   font-size: 16px; ">
+                                        Submit
+                                    </button>
+                                    
+                                </div>
+                            </div>
+
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info" role="alert">
+                            <i class="fas fa-info-circle"></i> No form fields available. Please check if the API is running and accessible.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Add form validation
+        const form = document.getElementById('dynamicForm');
+        if (form) {
+            // Enhanced form validation
+            form.addEventListener('submit', function (e) {
+                // Validate all required fields dynamically
+                const requiredFields = form.querySelectorAll('[required]');
+                let isValid = true;
+                let errorMessage = '';
+
+                requiredFields.forEach(function (field) {
+                    if (!field.value || field.value.trim() === '') {
+                        field.classList.add('is-invalid');
+                        const fieldName = field.previousElementSibling?.textContent?.replace('*', '').trim() || field.name;
+                        errorMessage += fieldName + ' is required.\n';
+                        isValid = false;
+                    } else {
+                        field.classList.remove('is-invalid');
+                        field.classList.add('is-valid');
+                    }
+                });
+
+                if (!isValid) {
+                    e.preventDefault();
+                    alert('Please fill in all required fields:\n' + errorMessage);
+                    return;
+                }
+
+                // Show loading state
+               @*  const submitBtn = document.getElementById('submitBtn');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = 'Submitting...';
+                submitBtn.disabled = true; *@
+            });
+
+            // Add real-time validation for all form elements
+            const allFormElements = form.querySelectorAll('.form-control, .form-select, .form-check-input');
+            allFormElements.forEach(function (element) {
+                element.addEventListener('change', function () {
+                    if (this.hasAttribute('required')) {
+                        if (this.value && this.value.trim() !== '') {
+                            this.classList.remove('is-invalid');
+                            this.classList.add('is-valid');
+                        } else {
+                            this.classList.remove('is-valid');
+                            this.classList.add('is-invalid');
+                        }
+                    } else {
+                        this.classList.remove('is-invalid', 'is-valid');
+                    }
+                });
+
+                // For text inputs, also validate on input
+                if (element.type === 'text' || element.type === 'email' || element.type === 'url') {
+                    element.addEventListener('input', function () {
+                        if (this.hasAttribute('required')) {
+                            if (this.value && this.value.trim() !== '') {
+                                this.classList.remove('is-invalid');
+                                this.classList.add('is-valid');
+                            } else {
+                                this.classList.remove('is-valid');
+                                this.classList.add('is-invalid');
+                            }
+                        }
+                    });
+                }
+            });
+
+            // Add close form functionality
+            const closeButton = document.getElementById('closeBtn');
+            if (closeButton) {
+                closeButton.addEventListener('click', function () {
+                    if (confirm('Are you sure you want to close the form? Any unsaved changes will be lost.')) {
+                        // Reset the form
+                        form.reset();
+                        
+                        // Remove validation classes
+                        const allInputs = form.querySelectorAll('.form-control, .form-select, .form-check-input');
+                        allInputs.forEach(function (input) {
+                            input.classList.remove('is-valid', 'is-invalid');
+                        });
+                        
+                        // Show all fields again
+                        $(".outcome-div").show();
+                    }
+                });
+            }
+
+
+        }
+    });
+    $(document).on("change", "#Outcome", function () {
+        var selectedValue = $("#Outcome :selected").text().toLowerCase();
+
+        // Hide all fields
+        $(".outcome-div").hide();
+
+        // Show fields linked to this outcome
+        $("." + selectedValue + "Div").show();
+
+        // Always-visible fields (no CssClass or no "Div" suffix) remain shown
+        $(".outcome-div").filter(function () {
+            var cls = $(this).attr("class") || ""; // safe fallback
+            return !cls.includes("Div");
+        }).show();
+    });
+    toastr.options = {
+        "closeButton": true,
+        "progressBar": true,
+        "positionClass": "toast-top-right",
+        "timeOut": "3000"
+    };
+
+    $("#dynamicForm").submit(function (e) {
+        e.preventDefault(); // prevent normal form submit
+
+        $.ajax({
+            url: '@Url.Action("SubmitForm", "Home")',
+            type: "POST",
+            data: $(this).serialize(),
+            success: function (response) {
+                if (response.success) {
+                    toastr.success(response.message, "Success");
+
+                    // 🔄 Refresh page after a short delay
+                    setTimeout(function () {
+                        location.reload();
+                    }, 2000);
+                } else {
+                    toastr.error(response.message, "Error");
+                }
+            },
+            error: function () {
+                toastr.error("Something went wrong!", "Oops...");
+            }
+            
+        });
+    });
+    
+  
+
+</script>
+<style>
+    .bg-header {
+        background-color: rgb(42, 73, 118);
+    },
+    .bg-body-lightgreen {
+        background-color: #e6f9ea;
+        
+    }
+</style>

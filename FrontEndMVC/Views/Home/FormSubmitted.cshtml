@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Form Submitted";
+}
+
+<div class="container">
+    <div class="text-center">
+        <h1 class="display-4 text-success">
+            <i class="fas fa-check-circle"></i> Form Submitted Successfully!
+        </h1>
+        <p class="lead">Your form has been submitted successfully.</p>
+        <a href="@Url.Action("Index")" class="btn btn-primary">
+            <i class="fas fa-arrow-left"></i> Back to Form
+        </a>
+    </div>
+
+    @if (ViewBag.SubmittedData != null)
+    {
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-data"></i> Submitted Data
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Field Name</th>
+                                        <th>Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in ViewBag.SubmittedData as Dictionary<string, string>)
+                                    {
+                                        <tr>
+                                            <td><strong>@item.Key</strong></td>
+                                            <td>@item.Value</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+            <div class="alert alert-info" role="alert">
+                <i class="fas fa-info-circle"></i>
+                <strong>Note:</strong> This is a demo. In a real application, you would process this data 
+                (save to database, send to API, etc.) and then redirect to a success page.
+            </div>
+        </div>
+    </div>
+</div>
+

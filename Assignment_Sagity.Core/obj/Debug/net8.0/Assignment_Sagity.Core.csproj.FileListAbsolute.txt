@@ -1,0 +1,12 @@
+C:\Users\user\OneDrive\Documents\Udemy\08-09-2025\Assignment_Sagity.Core\bin\Debug\net8.0\Assignment_Sagity.Core.deps.json
+C:\Users\user\OneDrive\Documents\Udemy\08-09-2025\Assignment_Sagity.Core\bin\Debug\net8.0\Assignment_Sagity.Core.dll
+C:\Users\user\OneDrive\Documents\Udemy\08-09-2025\Assignment_Sagity.Core\bin\Debug\net8.0\Assignment_Sagity.Core.pdb
+C:\Users\user\OneDrive\Documents\Udemy\08-09-2025\Assignment_Sagity.Core\obj\Debug\net8.0\Assignment_Sagity.Core.csproj.AssemblyReference.cache
+C:\Users\user\OneDrive\Documents\Udemy\08-09-2025\Assignment_Sagity.Core\obj\Debug\net8.0\Assignment_Sagity.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\user\OneDrive\Documents\Udemy\08-09-2025\Assignment_Sagity.Core\obj\Debug\net8.0\Assignment_Sagity.Core.AssemblyInfoInputs.cache
+C:\Users\user\OneDrive\Documents\Udemy\08-09-2025\Assignment_Sagity.Core\obj\Debug\net8.0\Assignment_Sagity.Core.AssemblyInfo.cs
+C:\Users\user\OneDrive\Documents\Udemy\08-09-2025\Assignment_Sagity.Core\obj\Debug\net8.0\Assignment_Sagity.Core.csproj.CoreCompileInputs.cache
+C:\Users\user\OneDrive\Documents\Udemy\08-09-2025\Assignment_Sagity.Core\obj\Debug\net8.0\Assignment_Sagity.Core.dll
+C:\Users\user\OneDrive\Documents\Udemy\08-09-2025\Assignment_Sagity.Core\obj\Debug\net8.0\refint\Assignment_Sagity.Core.dll
+C:\Users\user\OneDrive\Documents\Udemy\08-09-2025\Assignment_Sagity.Core\obj\Debug\net8.0\Assignment_Sagity.Core.pdb
+C:\Users\user\OneDrive\Documents\Udemy\08-09-2025\Assignment_Sagity.Core\obj\Debug\net8.0\ref\Assignment_Sagity.Core.dll

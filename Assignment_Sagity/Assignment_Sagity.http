@@ -1,0 +1,6 @@
+@Assignment_Sagity_HostAddress = http://localhost:5279
+
+GET {{Assignment_Sagity_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
